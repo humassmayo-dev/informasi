@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b73">
+<title>Informasi | SMAN 1 Yosowilangun</title>
+<style>
+:root{
+  --navy:#143d60;--blue:#216da5;--ink:#112b43;--muted:#5d7184;
+  --line:#dce7ef;--bg:#f4f8fb;--white:#fff;--green:#166534;
+  color-scheme:light;font-family:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-width:0;min-height:0;background:var(--bg);color:var(--ink)}
+body{font-size:15px;line-height:1.6}
+html.smayo-embedded,html.smayo-embedded body{height:auto!important;min-height:0!important;margin:0}
+#smayo-embed-root{display:flow-root;width:100%;min-width:0}
+html.smayo-embedded #smayo-embed-root{height:auto!important;min-height:0!important}
+[hidden]{display:none!important}
+button,a,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78b8f1;outline-offset:3px}
+.shell{width:min(1160px,100%);margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(125deg,#103657 0%,#174b73 60%,#2b73a0 100%);color:#fff;padding:44px 0 43px}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.school{font-size:13px;font-weight:650;letter-spacing:.035em;color:#d8eafa;margin:0 0 8px}
+.hero h1{font-size:clamp(31px,4.6vw,52px);line-height:1.08;letter-spacing:-.036em;margin:0 0 12px;font-weight:800}
+.hero p:last-child{margin:0;color:#e5f1fb;font-size:clamp(14px,1.7vw,17px);max-width:60ch}
+.hero-mark{color:#cfe6f8;opacity:.7;flex:0 0 auto;width:92px;height:92px}
+.main{padding-top:26px;padding-bottom:38px}
+.toolbar{padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #163e6008}
+.search-row{display:flex;align-items:center;gap:12px}
+.search-field{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:1px solid #d4e0e9;background:#f9fbfd;border-radius:10px;padding:0 12px;color:var(--muted)}
+.search-field:focus-within{outline:2px solid #8cc0e7;border-color:#216da5}
+.search-field input{min-width:0;width:100%;height:44px;border:0;background:transparent;color:var(--ink);outline:none}
+.search-field input:focus-visible{outline:none}
+.search-field input::placeholder{color:#65788a}
+.refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;flex:none;background:#fff;border:1px solid #d4e0e9;color:var(--navy);border-radius:10px;height:46px;padding:0 14px;font-weight:650}
+.refresh-btn:hover{background:#f0f6fb}
+.refresh-btn:disabled{opacity:.65;cursor:wait}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.filter{border:1px solid #dce7ef;background:#fff;border-radius:999px;padding:7px 13px;font-weight:620;font-size:13px;color:#36556f;min-height:36px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.filter[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.filter:hover:not([aria-pressed=true]){background:#edf5fb}
+.count{font-size:12px;margin-left:5px;font-weight:700;opacity:.84}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 12px}
+.list-head h2{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0}
+.result-count{font-size:13px;color:var(--muted);text-align:right}
+.rows{display:grid;gap:12px}
+.info-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:19px 21px;box-shadow:0 4px 16px #153d5c06;min-width:0}
+.info-card.pinned{border-left:4px solid var(--blue);padding-left:18px}
+.category-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#216da5;background:#e5f1fb}
+.category-icon.unduhan{background:#e8f7ef;color:#147044}
+.category-icon.ppdb{background:#f3eafa;color:#7141a0}
+.category-icon.layanan{background:#fff1da;color:#946311}
+.category-icon.akademik{background:#e9eefb;color:#435d9c}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;font-size:12px;color:var(--muted);margin-bottom:5px}
+.category-name{font-weight:760;color:var(--blue);overflow-wrap:anywhere}
+.pin{display:inline-flex;align-items:center;gap:3px;color:#365f87;font-weight:700;background:#eff5fa;border-radius:5px;padding:1px 6px}
+.card-title{font-size:clamp(16px,1.7vw,19px);font-weight:720;color:#102c45;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.info-desc{font-size:14px;line-height:1.55;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere;margin:6px 0 0}
+.validity{margin-top:8px;color:#536c7e;font-size:12px}
+.link-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:#fff;background:var(--blue);border-radius:10px;font-weight:700;font-size:13px;padding:11px 13px;max-width:210px;text-align:center;overflow-wrap:anywhere;transition:background .15s}
+.link-btn:hover{background:#154f80}
+.link-btn svg{flex:none}
+.state{border:1px solid var(--line);border-radius:14px;background:#fff;padding:33px 24px;text-align:center;color:var(--muted)}
+.state strong{display:block;font-size:17px;color:var(--navy);margin-bottom:5px}
+.state p{margin:0}
+.state.notice{background:#fff8e8;border-color:#ead9a7;color:#775713;padding:11px 15px;text-align:left;font-size:13px;margin-bottom:14px}
+.empty-icon{display:grid;place-items:center;margin:0 auto 12px;width:52px;height:52px;background:#edf5fa;color:#5382a5;border-radius:50%}
+@media(max-width:640px){
+ .shell{padding-left:14px;padding-right:14px}
+ .hero{padding:27px 0}
+ .hero-inner{gap:12px}
+ .hero-mark{width:56px;height:56px;opacity:.55}
+ .main{padding-top:16px;padding-bottom:25px}
+ .toolbar{padding:13px;border-radius:13px}
+ .search-row{gap:7px}
+ .refresh-btn{height:44px;padding:0 10px}
+ .refresh-label{display:none}
+ .filters{gap:6px;margin-top:12px}
+ .filter{padding:5px 10px;font-size:12px;min-height:33px}
+ .list-head{margin-top:19px}
+ .list-head h2{font-size:18px}
+ .info-card{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:14px;align-items:start;border-radius:12px}
+ .info-card.pinned{padding-left:11px}
+ .category-icon{width:36px;height:36px;border-radius:9px}
+ .category-icon svg{width:19px;height:19px}
+ .link-btn{grid-column:2;justify-self:start;max-width:100%;padding:9px 11px}
+ .meta{font-size:11px;gap:5px 8px}
+ .info-desc{font-size:13px}
+ .result-count{font-size:12px}
+}
+@media(max-width:370px){.hero-mark{display:none}.filter{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ADMIN: hanya ganti isi data-api dengan URL Web App GAS yang berakhiran /exec. -->
+<div id="smayo-info-config" data-api="https://script.google.com/macros/s/AKfycbyZnl76fyv4hZ19QBQOH3qt0Jhd3Q63CxEcO0_RwtHC2dNwsW56qhintXSqbd7BuI1iXQ/exec" hidden></div>
+<main id="smayo-embed-root">
+  <header class="hero">
+    <div class="shell hero-inner">
+      <div>
+        <p class="school">SMAN 1 Yosowilangun</p>
+        <h1>Pusat Informasi</h1>
+        <p>Pengumuman resmi, dokumen unduhan, informasi akademik, dan layanan sekolah.</p>
+      </div>
+      <svg class="hero-mark" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><rect x="19" y="14" width="58" height="68" rx="10"/><path d="M32 32h32M32 45h32M32 58h20M63 68l8 8m0 0 13-13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="70" r="17" fill="#216da5"/></svg>
+    </div>
+  </header>
+  <div class="shell main">
+    <div id="preview-notice" class="state notice" hidden>Mode pratinjau lokal — isi kartu berikut hanya contoh, bukan informasi resmi sekolah.</div>
+    <section class="toolbar" aria-label="Pencarian dan kategori informasi">
+      <div class="search-row">
+        <label class="search-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Cari judul, kategori, atau kata kunci..." aria-label="Cari informasi" autocomplete="off">
+        </label>
+        <button id="refresh" class="refresh-btn" type="button" aria-label="Muat ulang informasi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-4l3 6M19 14a7 7 0 0 1-12 4l-3-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="refresh-label">Perbarui</span>
+        </button>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Kategori informasi"></div>
+    </section>
+    <div class="list-head"><h2 id="list-title">Semua informasi</h2><span id="count" class="result-count" aria-live="polite"></span></div>
+    <div id="message" class="state" role="status" aria-live="polite">Memuat informasi...</div>
+    <section id="list" class="rows" aria-label="Daftar informasi" hidden></section>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+const qs=id=>document.getElementById(id);
+const root=qs('smayo-embed-root'),config=qs('smayo-info-config'),search=qs('search'),refresh=qs('refresh'),filters=qs('filters'),list=qs('list'),message=qs('message'),count=qs('count'),listTitle=qs('list-title');
+const BASE=['Pengumuman','Unduhan','Akademik','Layanan','PPDB','Lainnya'];
+let items=[],chosen='Semua',loaded=false,busy=false,serial=0;
+const SVG_NS='http://www.w3.org/2000/svg';
+const ICONS={
+  pengumuman:['M3 10l13-5v14L3 14z','M7 15l2 5h3l-2-4','M19 9l2-2','M19 15l2 2'],
+  unduhan:['M12 3v12','m7 10 5 5 5-5','M4 17v4h16v-4'],
+  akademik:['M3 6h7a2 2 0 0 1 2 2v12a4 4 0 0 0-3-2H3z','M21 6h-7a2 2 0 0 0-2 2v12a4 4 0 0 1 3-2h6z'],
+  layanan:['M4 5h16v12H9l-5 4z','M8 9h8M8 13h5'],
+  ppdb:['M4 4h16v16H4z','M8 9h8M8 13h8M8 17h4'],
+  lainnya:['M5 3h10l4 4v14H5z','M14 3v5h5','M8 12h8M8 16h8']
+};
+function icon(paths,size=22){
+ const e=document.createElementNS(SVG_NS,'svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('width',size);e.setAttribute('height',size);e.setAttribute('fill','none');e.setAttribute('stroke','currentColor');e.setAttribute('stroke-width','1.8');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('aria-hidden','true');
+ paths.forEach(d=>{const p=document.createElementNS(SVG_NS,'path');p.setAttribute('d',d);e.appendChild(p)});return e;
+}
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function val(v){return String(v==null?'':v).trim()}
+function normalize(v){return val(v).toLocaleLowerCase('id-ID').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function category(v){const s=val(v)||'Lainnya';if(normalize(s)==='semua')return 'Lainnya';return BASE.find(c=>normalize(c)===normalize(s))||s}
+function linkSafe(s){try{const u=new URL(val(s));return u.protocol==='https:'?u.href:''}catch{return ''}}
+function dateLabel(s){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(val(s)))return '';
+ const d=new Date(s+'T00:00:00+07:00');if(isNaN(d.getTime()))return '';
+ return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(d)
+}
+function toItem(raw){
+ if(!raw||!val(raw.judul))return null;
+ return {id:val(raw.id),judul:val(raw.judul),kategori:category(raw.kategori),tanggal:val(raw.tanggal),keterangan:val(raw.keterangan),link:linkSafe(raw.link),tombol:val(raw.tombol),utama:raw.utama===true,berlakuSampai:val(raw.berlakuSampai)}
+}
+function card(item){
+ const e=node('article','info-card'+(item.utama?' pinned':''));
+ const kind=normalize(item.kategori);
+ const known=Object.prototype.hasOwnProperty.call(ICONS,kind);
+ const visual=node('span','category-icon '+(known?kind:'lainnya'));visual.appendChild(icon(known?ICONS[kind]:ICONS.lainnya,24));e.appendChild(visual);
+ const c=node('div','info-body'),meta=node('div','meta');meta.appendChild(node('span','category-name',item.kategori));
+ const date=dateLabel(item.tanggal);if(date)meta.appendChild(node('time','',date));
+ if(item.utama){const p=node('span','pin','Utama');p.prepend(icon(['M12 4v16','M8 8h8','M7 4h10'],12));meta.appendChild(p)}
+ c.appendChild(meta);
+ c.appendChild(node('h3','card-title',item.judul));
+ if(item.keterangan)c.appendChild(node('p','info-desc',item.keterangan));
+ const expires=dateLabel(item.berlakuSampai);if(expires)c.appendChild(node('div','validity','Berlaku sampai '+expires));
+ e.appendChild(c);
+ if(item.link){
+  const label=item.tombol||(kind==='unduhan'?'Buka dokumen':'Buka informasi');
+  const a=node('a','link-btn',label);a.href=item.link;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',label+' — '+item.judul+' (tab baru)');a.appendChild(icon(['M9 5h10v10','M19 5 6 18'],16));e.appendChild(a);
+ }
+ return e;
+}
+function renderFilters(){
+ const all=['Semua',...BASE,...items.map(x=>x.kategori).filter((x,i,a)=>a.indexOf(x)===i&&!BASE.includes(x)&&x!=='Semua')];
+ filters.replaceChildren();
+ all.forEach(c=>{
+  const b=node('button','filter');b.type='button';b.setAttribute('aria-pressed',String(chosen===c));
+  b.append(document.createTextNode(c),node('span','count',String(c==='Semua'?items.length:items.filter(x=>x.kategori===c).length)));
+  b.addEventListener('click',()=>{chosen=c;for(const btn of filters.children)btn.setAttribute('aria-pressed',String(btn===b));renderList()});
+  filters.appendChild(b);
+ });
+}
+function state(title,detail){
+ message.hidden=false;message.classList.remove('notice');message.replaceChildren();
+ if(title){const v=node('span','empty-icon');v.appendChild(icon(ICONS.lainnya));message.appendChild(v);message.appendChild(node('strong','',title))}
+ if(detail)message.appendChild(node('p','',detail));
+}
+function renderList(){
+ if(!loaded)return;
+ const q=normalize(search.value);
+ const visible=items.filter(x=>(chosen==='Semua'||x.kategori===chosen)&&normalize([x.judul,x.kategori,x.keterangan,x.tanggal].join(' ')).includes(q));
+ listTitle.textContent=chosen==='Semua'?'Semua informasi':chosen;
+ count.textContent=visible.length+' dari '+items.length+' informasi';
+ list.replaceChildren(...visible.map(card));list.hidden=!visible.length;
+ if(visible.length)message.hidden=true;
+ else state(q||chosen!=='Semua'?'Tidak ada hasil':'Belum ada informasi',q||chosen!=='Semua'?'Coba kata kunci atau kategori lain.':'Informasi resmi akan muncul di halaman ini setelah ditayangkan.');
+ notifyHeight();
+}
+function setItems(arr){
+ items=arr.map(toItem).filter(Boolean).sort((a,b)=>Number(b.utama)-Number(a.utama)||b.tanggal.localeCompare(a.tanggal)||Number(b.id||0)-Number(a.id||0));
+ if(chosen!=='Semua'&&!BASE.includes(chosen)&&!items.some(x=>x.kategori===chosen))chosen='Semua';
+ loaded=true;renderFilters();renderList();
+}
+const demo=[
+ {id:'3',kategori:'Pengumuman',judul:'Contoh — Pengumuman kegiatan sekolah',keterangan:'Keterangan singkat pengumuman dan hal yang perlu diperhatikan.',tanggal:'2026-12-23',utama:true},
+ {id:'2',kategori:'Unduhan',judul:'Contoh — Dokumen yang dapat diunduh',keterangan:'Tambahkan tautan dokumen PDF, Google Drive, atau file lainnya.',tanggal:'2026-12-22'},
+ {id:'1',kategori:'Akademik',judul:'Contoh — Informasi akademik',keterangan:'Jadwal, panduan, atau tautan terkait pembelajaran.',tanggal:'2026-12-21'}
+];
+function requestJsonp(endpoint){
+ return new Promise((resolve,reject)=>{
+  const url=new URL(endpoint);
+  if(url.protocol!=='https:'||url.hostname!=='script.google.com'||!url.pathname.endsWith('/exec')){reject(new Error('URL Web App belum valid.'));return}
+  const callback='_smayoInfo_'+Date.now()+'_'+(++serial);
+  url.searchParams.set('callback',callback);url.searchParams.set('_t',String(Date.now()));
+  const script=document.createElement('script');script.async=true;
+  let timer,done=false;
+  function finish(err,result){
+   if(done)return;done=true;clearTimeout(timer);script.remove();
+   delete window[callback];err?reject(err):resolve(result);
+  }
+  window[callback]=data=>finish(null,data);
+  script.onerror=()=>finish(new Error('Koneksi ke database gagal.'));
+  timer=setTimeout(()=>finish(new Error('Waktu pemuatan habis.')),18000);
+  script.src=url.href;document.head.appendChild(script);
+ });
+}
+async function load(){
+ if(busy)return;
+ const api=val(config.dataset.api);
+ if(!api){
+  if(location.protocol==='file:'){qs('preview-notice').hidden=false;setItems(demo)}
+  else state('Informasi belum tersedia','Silakan kembali setelah layanan informasi sekolah diaktifkan.');
+  notifyHeight();return;
+ }
+ busy=true;refresh.disabled=true;
+ if(!loaded){state('', 'Memuat informasi...');list.hidden=true}
+ try{
+  const data=await requestJsonp(api);
+  if(!data||data.ok!==true||!Array.isArray(data.items))throw new Error('Data tidak tersedia.');
+  setItems(data.items);
+ }catch{
+  if(loaded){message.hidden=false;message.replaceChildren(node('p','','Gagal memperbarui informasi. Daftar sebelumnya tetap ditampilkan.'));message.classList.add('notice')}
+  else{list.hidden=true;count.textContent='';state('Tidak dapat memuat informasi','Periksa koneksi internet, lalu tekan Perbarui.')}
+ }finally{busy=false;refresh.disabled=false;notifyHeight()}
+}
+search.addEventListener('input',()=>{if(loaded)renderList()});
+refresh.addEventListener('click',()=>{message.classList.remove('notice');load()});
+renderFilters();
+
+// Komunikasi auto-resize dari V2.9 Blogger, tanpa scroll ganda.
+const PARENT='https://sman1yosowilangun.blogspot.com';
+const embedded=window.self!==window.top;
+let lastHeight=0,pending=false;
+if(embedded)document.documentElement.classList.add('smayo-embedded');
+function sendHeight(force=false){
+ if(!embedded)return;
+ const h=Math.ceil(root.getBoundingClientRect().height);
+ if(h>0&&(force||h!==lastHeight)){lastHeight=h;window.parent.postMessage({type:'smayo-alumni-resize',height:h},PARENT)}
+}
+function notifyHeight(){
+ if(pending)return;pending=true;
+ requestAnimationFrame(()=>{pending=false;sendHeight(false)});
+}
+if(embedded){
+ window.addEventListener('message',e=>{
+  if(e.origin!==PARENT||e.source!==window.parent||!e.data)return;
+  if(e.data.type==='smayo-alumni-request-size')sendHeight(true);
+ });
+ if(window.ResizeObserver)new ResizeObserver(notifyHeight).observe(root);
+ if(window.MutationObserver)new MutationObserver(notifyHeight).observe(root,{childList:true,subtree:true,attributes:true,characterData:true});
+ window.addEventListener('resize',notifyHeight);
+ window.addEventListener('load',notifyHeight);
+ if(document.fonts)document.fonts.ready.then(notifyHeight);
+}
+load();notifyHeight();
+})();
+</script>
+</body>
+</html>
